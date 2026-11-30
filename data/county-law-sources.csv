@@ -1,0 +1,49 @@
+county_id,county_name,discovery_url,document_url,title,download_authorized
+001,Mombasa,https://kenyalaw.org/legislation/ke-001/,,,false
+002,Kwale,https://kenyalaw.org/legislation/ke-002/,,,false
+003,Kilifi,https://kenyalaw.org/legislation/ke-003/,,,false
+004,Tana River,https://kenyalaw.org/legislation/ke-004/,,,false
+005,Lamu,https://kenyalaw.org/legislation/ke-005/,,,false
+006,Taita/Taveta,https://kenyalaw.org/legislation/ke-006/,,,false
+007,Garissa,https://kenyalaw.org/legislation/ke-007/,,,false
+008,Wajir,https://kenyalaw.org/legislation/ke-008/,,,false
+009,Mandera,https://kenyalaw.org/legislation/ke-009/,,,false
+010,Marsabit,https://kenyalaw.org/legislation/ke-010/,,,false
+011,Isiolo,https://kenyalaw.org/legislation/ke-011/,,,false
+012,Meru,https://kenyalaw.org/legislation/ke-012/,,,false
+013,Tharaka-Nithi,https://kenyalaw.org/legislation/ke-013/,,,false
+014,Embu,https://kenyalaw.org/legislation/ke-014/,,,false
+015,Kitui,https://kenyalaw.org/legislation/ke-015/,,,false
+016,Machakos,https://kenyalaw.org/legislation/ke-016/,,,false
+017,Makueni,https://kenyalaw.org/legislation/ke-017/,,,false
+018,Nyandarua,https://kenyalaw.org/legislation/ke-018/,,,false
+019,Nyeri,https://kenyalaw.org/legislation/ke-019/,,,false
+020,Kirinyaga,https://kenyalaw.org/legislation/ke-020/,,,false
+021,Murang'a,https://kenyalaw.org/legislation/ke-021/,,,false
+022,Kiambu,https://kenyalaw.org/legislation/ke-022/,,,false
+023,Turkana,https://kenyalaw.org/legislation/ke-023/,,,false
+024,West Pokot,https://kenyalaw.org/legislation/ke-024/,,,false
+025,Samburu,https://kenyalaw.org/legislation/ke-025/,,,false
+026,Trans Nzoia,https://kenyalaw.org/legislation/ke-026/,,,false
+027,Uasin Gishu,https://kenyalaw.org/legislation/ke-027/,,,false
+028,Elgeyo/Marakwet,https://kenyalaw.org/legislation/ke-028/,,,false
+029,Nandi,https://kenyalaw.org/legislation/ke-029/,,,false
+030,Baringo,https://kenyalaw.org/legislation/ke-030/,,,false
+031,Laikipia,https://kenyalaw.org/legislation/ke-031/,,,false
+032,Nakuru,https://kenyalaw.org/legislation/ke-032/,,,false
+033,Narok,https://kenyalaw.org/legislation/ke-033/,,,false
+034,Kajiado,https://kenyalaw.org/legislation/ke-034/,,,false
+035,Kericho,https://kenyalaw.org/legislation/ke-035/,,,false
+036,Bomet,https://kenyalaw.org/legislation/ke-036/,,,false
+037,Kakamega,https://kenyalaw.org/legislation/ke-037/,,,false
+038,Vihiga,https://kenyalaw.org/legislation/ke-038/,,,false
+039,Bungoma,https://kenyalaw.org/legislation/ke-039/,,,false
+040,Busia,https://kenyalaw.org/legislation/ke-040/,,,false
+041,Siaya,https://kenyalaw.org/legislation/ke-041/,,,false
+042,Kisumu,https://kenyalaw.org/legislation/ke-042/,,,false
+043,Homa Bay,https://kenyalaw.org/legislation/ke-043/,,,false
+044,Migori,https://kenyalaw.org/legislation/ke-044/,,,false
+045,Kisii,https://kenyalaw.org/legislation/ke-045/,,,false
+046,Nyamira,https://kenyalaw.org/legislation/ke-046/,,,false
+047,Nairobi,https://kenyalaw.org/legislation/ke-047/,,,false
+047,Nairobi,https://nairobi.go.ke/nairobi-city-county-acts,https://nairobi.go.ke/wp-content/uploads/Nairobi-City-County-Trade-Licensing-Act-2019-.pdf,"Nairobi City County Trade Licensing Act, 2019",true
