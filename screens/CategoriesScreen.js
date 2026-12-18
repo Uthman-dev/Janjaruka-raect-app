@@ -215,7 +215,6 @@ export default function CategoriesScreen({ navigation, route }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [selectedBylaw, setSelectedBylaw] = useState(null);
-  const [countySources, setCountySources] = useState([]);
   const [bylawLoading, setBylawLoading] = useState(false);
   const [bylawError, setBylawError] = useState(null);
 
@@ -662,7 +661,6 @@ export default function CategoriesScreen({ navigation, route }) {
     const requestId = ++bylawRequest.current;
     setSelectedService(service);
     setSelectedBylaw(null);
-    setCountySources([]);
     setBylawError(null);
     setBylawLoading(true);
 
@@ -677,7 +675,7 @@ export default function CategoriesScreen({ navigation, route }) {
       .select("id, title, original_text, summary, sort_order, bylaw_documents!inner(title, source_url, county_id, status)")
       .eq("category", service.name)
       .eq("bylaw_documents.county_id", countyId)
-      .in("bylaw_documents.status", ["published", "needs_review"])
+      .eq("bylaw_documents.status", "published")
       .order("sort_order", { ascending: true });
 
     if (requestId !== bylawRequest.current) return;
@@ -700,19 +698,6 @@ export default function CategoriesScreen({ navigation, route }) {
       setSelectedBylaw({ ...localNairobiBylaw, isLocalDemo: true });
     }
 
-    if (!data?.length) {
-      const { data: sourceDocuments, error: sourceError } = await supabase
-        .from("bylaw_documents")
-        .select("id, title, source_url, status")
-        .eq("county_id", countyId)
-        .eq("status", "needs_review")
-        .order("title", { ascending: true })
-        .limit(100);
-
-      if (requestId !== bylawRequest.current) return;
-      if (!sourceError) setCountySources(sourceDocuments || []);
-    }
-
     setBylawLoading(false);
   };
 
@@ -720,7 +705,6 @@ export default function CategoriesScreen({ navigation, route }) {
     bylawRequest.current += 1;
     setSelectedService(null);
     setSelectedBylaw(null);
-    setCountySources([]);
     setBylawError(null);
   };
 
@@ -779,7 +763,7 @@ export default function CategoriesScreen({ navigation, route }) {
               <>
                 {selectedBylaw.isLocalDemo ? (
                   <Text style={styles.byLawDisclaimer}>
-                     Existing reference content. It is not yet loaded as reviewed records in Supabase.
+                    Existing Nairobi demo/reference content. It is not yet loaded as reviewed records in Supabase.
                   </Text>
                 ) : null}
                 <Text style={styles.byLawSectionTitle}>What the law requires</Text>
@@ -815,35 +799,9 @@ export default function CategoriesScreen({ navigation, route }) {
               </>
             ) : (
               <Text style={styles.byLawRuleText}>
-                No reviewed guidance is mapped to this category yet.
+                No verified by-laws for {countyName || "this county"} are available in this category yet.
               </Text>
             )}
-
-            {!bylawLoading && countySources.length > 0 ? (
-              <View style={styles.countySourceList}>
-                <Text style={styles.byLawSectionTitle}>County Acts in review</Text>
-                <Text style={styles.byLawDisclaimer}>
-                  These source documents are awaiting review and may not address this category.
-                </Text>
-                {countySources.slice(0, 8).map((document) => (
-                  <TouchableOpacity
-                    key={document.id}
-                    style={styles.countySourceRow}
-                    activeOpacity={0.75}
-                    onPress={() => openOfficialSource(document.source_url)}
-                  >
-                    <Ionicons name="document-text-outline" size={18} color={C.navy} />
-                    <Text style={styles.countySourceTitle}>{document.title}</Text>
-                    <Ionicons name="open-outline" size={16} color={C.navySoft} />
-                  </TouchableOpacity>
-                ))}
-                {countySources.length > 8 ? (
-                  <Text style={styles.byLawDisclaimer}>
-                    Showing 8 of {countySources.length} source documents.
-                  </Text>
-                ) : null}
-              </View>
-            ) : null}
 
             <Text style={styles.byLawDisclaimer}>
               {selectedBylaw?.isLocalDemo
@@ -1549,18 +1507,6 @@ const styles = StyleSheet.create({
   },
   byLawSourceButtonText: { color: C.navy, fontSize: 14, fontWeight: "800", marginRight: 8 },
   byLawDisclaimer: { color: C.navySoft, fontSize: 11, lineHeight: 16, textAlign: "center", marginTop: 16 },
-  countySourceList: { marginTop: 22 },
-  countySourceRow: {
-    minHeight: 52,
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: C.surface,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    marginBottom: 8,
-  },
-  countySourceTitle: { flex: 1, color: C.navy, fontSize: 13, lineHeight: 18, fontWeight: "700", marginHorizontal: 10 },
   safeArea: { flex: 1 },
   header: {
     flexDirection: "row",
